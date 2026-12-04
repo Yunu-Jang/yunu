@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NIGHTDRIVE — Playlist</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090a0d;--panel:#111318;--muted:#858995;--line:#252832;--white:#f4f5f7;--lime:#c6ff4d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#292038 0%,transparent 35%),var(--bg);color:var(--white);font-family:Manrope, sans-serif;min-height:100vh}
+.shell{max-width:1180px;margin:auto;padding:34px 30px 60px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px}.brand{font-size:14px;font-weight:800;letter-spacing:3px}.brand span{color:var(--lime)}.status{font:11px 'DM Mono';color:var(--muted);letter-spacing:1px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);margin-right:8px;box-shadow:0 0 12px var(--lime)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-bottom:24px}.intro{padding:35px 10px 28px 0}.eyebrow{font:11px 'DM Mono';color:var(--lime);letter-spacing:2px}.intro h1{font-size:clamp(42px,7vw,78px);line-height:.98;letter-spacing:-5px;margin:18px 0 20px;font-weight:800}.intro h1 em{font-style:normal;color:#777b87}.intro p{color:#a5a8b1;line-height:1.7;font-size:14px;max-width:440px}.cover{min-height:300px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(140deg,#262039,#11131a 52%,#51332e);padding:25px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #34313e}.cover:before{content:'';position:absolute;width:270px;height:270px;border-radius:50%;right:3%;top:7%;background:radial-gradient(circle at 35% 35%,#d5b7a2,#7d5260 38%,#272034 70%);filter:blur(1px);opacity:.85;box-shadow:0 0 90px #b47c7c55}.cover:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#11131a88,transparent 85%),repeating-linear-gradient(0deg,transparent 0 3px,#ffffff05 4px)}.cover>*{position:relative;z-index:1}.cover-label{font:10px 'DM Mono';letter-spacing:2px;color:#e1dce3}.cover-title{font-size:34px;line-height:1.02;font-weight:800;letter-spacing:-1.5px}.cover-sub{font:10px 'DM Mono';color:#d0c5cc;letter-spacing:2px;margin-top:9px}
+.panel{background:#111318cc;border:1px solid var(--line);border-radius:18px;padding:22px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.4px}.count{font:11px 'DM Mono';color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.filter{border:1px solid var(--line);background:transparent;color:#aeb1bb;padding:8px 13px;border-radius:99px;font-size:11px;cursor:pointer}.filter.active,.filter:hover{background:var(--lime);color:#111;border-color:var(--lime);font-weight:800}
+.track{display:grid;grid-template-columns:34px 44px 1fr auto 30px;align-items:center;gap:13px;padding:10px 8px;border-radius:11px;cursor:pointer;transition:.18s}.track:hover,.track.selected{background:#20232b}.num{font:11px 'DM Mono';color:#707582;text-align:center}.art{width:44px;height:44px;border-radius:7px;display:grid;place-items:center;font-size:17px;font-weight:800;color:#fff;text-shadow:0 2px 9px #0008}.meta{min-width:0}.song{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.artist{font-size:11px;color:var(--muted);margin-top:4px}.tag{font:9px 'DM Mono';color:#969aa5;border:1px solid #343843;padding:5px 7px;border-radius:5px}.play{border:0;background:transparent;color:#aeb1bb;font-size:17px;cursor:pointer}.track.selected .song{color:var(--lime)}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.now{display:flex;align-items:center;gap:14px}.now-art{width:58px;height:58px;border-radius:9px;background:linear-gradient(135deg,#694e66,#25283c);display:grid;place-items:center;font-size:21px}.now-info{min-width:0}.now-info strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now-info small{display:block;color:var(--muted);margin-top:5px}.actions{display:flex;gap:10px;margin-left:auto}.action{border:1px solid #343843;background:#191c23;color:#eee;border-radius:50%;width:38px;height:38px;cursor:pointer}.action.primary{background:var(--lime);color:#10120c;border-color:var(--lime);font-size:16px}.progress{height:3px;background:#333640;border-radius:5px;margin:20px 0 8px;overflow:hidden}.progress span{display:block;width:0;height:100%;background:var(--lime)}.note{color:var(--muted);font-size:11px;line-height:1.6}.open{display:inline-flex;margin-top:14px;text-decoration:none;background:var(--lime);color:#10120c;font-size:11px;font-weight:800;padding:10px 14px;border-radius:7px}.footer{text-align:center;color:#606571;font:10px 'DM Mono';letter-spacing:1px;margin-top:34px}
+@media(max-width:760px){.shell{padding:22px 16px 40px}.hero{grid-template-columns:1fr}.intro{padding:12px 0}.intro h1{letter-spacing:-3px}.cover{min-height:230px}.bottom{grid-template-columns:1fr}.track{grid-template-columns:22px 40px 1fr 28px;gap:9px}.track .tag{display:none}.art{width:40px;height:40px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top"><div class="brand">NIGHT<span>DRIVE</span> / 001</div><div class="status"><i class="dot"></i>CURATED AFTER DARK</div></header>
+  <section class="hero">
+    <div class="intro"><div class="eyebrow">A PLAYLIST FOR THE LATE HOURS</div><h1>AFTER<br><em>HOURS.</em></h1><p>어두운 밤, 도시의 불빛, 묵직한 베이스. The Weeknd의 다크한 R&amp;B부터 Travis Scott과 Don Toliver의 몽환적인 트랩까지.</p></div>
+    <div class="cover"><div class="cover-label">NIGHTDRIVE SELECTS · VOL. 01</div><div><div class="cover-title">NO SLEEP.<br>JUST VIBES.</div><div class="cover-sub">ALT R&amp;B · TRAP · PSYCHEDELIC HIP-HOP</div></div></div>
+  </section>
+  <main class="panel">
+    <div class="section-head"><h2>THE ROTATION</h2><span class="count" id="count">15 TRACKS</span></div>
+    <div class="filters"><button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="The Weeknd">THE WEEKND</button><button class="filter" data-filter="Travis Scott">TRAVIS SCOTT</button><button class="filter" data-filter="Don Toliver">DON TOLIVER</button></div>
+    <div id="tracks"></div>
+  </main>
+  <section class="bottom">
+    <div class="panel"><div class="section-head"><h2>NOW SELECTED</h2><span class="count">PLAYER</span></div><div class="now"><div class="now-art" id="nowArt">✦</div><div class="now-info"><strong id="nowTitle">Choose a track</strong><small id="nowArtist">NIGHTDRIVE SELECTS</small></div><div class="actions"><button class="action" id="prev" title="Previous">Ⅱ</button><button class="action primary" id="play" title="Play on YouTube">▶</button><button class="action" id="next" title="Next">↠</button></div></div><div class="progress"><span></span></div><div class="note">재생 버튼을 누르면 선택한 곡의 YouTube 검색 결과가 새 탭에서 열립니다.</div><a class="open" id="open" href="https://music.youtube.com/" target="_blank" rel="noopener">OPEN IN YOUTUBE MUSIC ↗</a></div>
+    <div class="panel"><div class="section-head"><h2>THE MOOD</h2><span class="count">01 / 03</span></div><p style="font-size:14px;line-height:1.8;color:#d4d6dc;margin:0 0 12px">“밤에 듣기 좋은 음악”이라는 말보다 조금 더 깊은 무드.</p><p class="note">멜로디는 몽환적으로, 드럼은 묵직하게. 익숙한 히트곡과 각 아티스트의 시그니처 사운드를 섞어 구성했어. 트랙을 선택하면 YouTube Music에서 바로 찾아 들을 수 있어.</p><p class="note">※ 이 파일은 외부 음악을 복제하거나 저장하지 않으며, YouTube Music의 공개 검색 결과로 연결해.</p></div>
+  </section>
+  <div class="footer">BUILT FOR THE CITY AFTER DARK · NIGHTDRIVE 2026</div>
+</div>
+<script>
+const songs=[
+ {t:'The Hills',a:'The Weeknd',tag:'DARK R&B',c:'linear-gradient(135deg,#542d35,#14141d)'},
+ {t:'After Hours',a:'The Weeknd',tag:'LATE NIGHT',c:'linear-gradient(135deg,#a12f37,#24151c)'},
+ {t:'Starboy (feat. Daft Punk)',a:'The Weeknd',tag:'ELECTRO R&B',c:'linear-gradient(135deg,#873e38,#24202c)'},
+ {t:'Call Out My Name',a:'The Weeknd',tag:'R&B',c:'linear-gradient(135deg,#34435b,#171923)'},
+ {t:'Timeless (with Playboi Carti)',a:'The Weeknd',tag:'DARK TRAP',c:'linear-gradient(135deg,#55406c,#17151d)'},
+ {t:'FE!N (feat. Playboi Carti)',a:'Travis Scott',tag:'RAGE',c:'linear-gradient(135deg,#a33c32,#271b22)'},
+ {t:'90210 (feat. Kacy Hill)',a:'Travis Scott',tag:'PSYCHEDELIC',c:'linear-gradient(135deg,#8b6546,#29232a)'},
+ {t:'MY EYES',a:'Travis Scott',tag:'FLOATING',c:'linear-gradient(135deg,#56747b,#1b2229)'},
+ {t:'goosebumps (feat. Kendrick Lamar)',a:'Travis Scott',tag:'TRAP',c:'linear-gradient(135deg,#674a86,#211b30)'},
+ {t:'HIGHEST IN THE ROOM',a:'Travis Scott',tag:'NIGHT DRIVE',c:'linear-gradient(135deg,#6b5b45,#1c1c20)'},
+ {t:'SICKO MODE (feat. Drake)',a:'Travis Scott',tag:'HYPE',c:'linear-gradient(135deg,#a34e30,#251a18)'},
+ {t:'No Idea',a:'Don Toliver',tag:'MELODIC TRAP',c:'linear-gradient(135deg,#4c667b,#1a2028)'},
+ {t:'After Party',a:'Don Toliver',tag:'VIBE',c:'linear-gradient(135deg,#9a6943,#29201d)'},
+ {t:'No Pole',a:'Don Toliver',tag:'DARK R&B',c:'linear-gradient(135deg,#715b83,#211c2a)'},
+ {t:'TORE UP',a:'Don Toliver',tag:'TRAP',c:'linear-gradient(135deg,#9b4845,#271b21)'}
+];
+let current=0,filter='all';
+const $=s=>document.querySelector(s);
+function query(song){return encodeURIComponent(song.t+' '+song.a+' official audio');}
+function render(){const list=songs.map((s,i)=>({...s,i})).filter(s=>filter==='all'||s.a===filter);$('#count').textContent=String(list.length).padStart(2,'0')+' TRACKS';$('#tracks').innerHTML=list.map(s=>`<div class="track ${s.i===current?'selected':''}" data-i="${s.i}"><div class="num">${String(s.i+1).padStart(2,'0')}</div><div class="art" style="background:${s.c}">✦</div><div class="meta"><div class="song">${s.t}</div><div class="artist">${s.a}</div></div><span class="tag">${s.tag}</span><button class="play" aria-label="Select ${s.t}">▶</button></div>`).join('');document.querySelectorAll('.track').forEach(el=>el.addEventListener('click',()=>select(Number(el.dataset.i))));}
+function select(i){current=(i+songs.length)%songs.length;const s=songs[current];$('#nowTitle').textContent=s.t;$('#nowArtist').textContent=s.a;$('#nowArt').style.background=s.c;$('#open').href='https://music.youtube.com/search?q='+query(s);render();}
+function play(){const s=songs[current];window.open('https://music.youtube.com/search?q='+query(s),'_blank','noopener');}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;render();}));
+$('#play').addEventListener('click',play);$('#open').addEventListener('click',e=>{e.preventDefault();play()});$('#next').addEventListener('click',()=>select(current+1));$('#prev').addEventListener('click',()=>select(current-1));
+select(0);
+</script>
+</body>
+</html>
